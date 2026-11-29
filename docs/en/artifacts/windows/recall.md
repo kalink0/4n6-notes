@@ -1,10 +1,12 @@
 ---
 title: "Windows Recall"
-status: complete
+status: reviewed
 completed: 2026-10-26
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-11-29
 topics: [program-execution]
 ---
 
@@ -12,21 +14,22 @@ topics: [program-execution]
 
 ## Meaning
 
-Windows Recall is an AI-supported feature for so-called Copilot+ PCs (Windows 11, from version 24H2, requires corresponding NPU hardware) that takes screenshots of the screen content at periodic intervals. The screenshots are analysed locally via OCR (text recognition) and semantic analysis and made searchable, so that users can find earlier screen content again by keyword or content search.
+Windows Recall is an AI-supported feature for so-called Copilot+ PCs (Windows 11, from version 24H2, requires corresponding NPU hardware). It takes screenshots of the screen content at periodic intervals. The screenshots are analysed locally via OCR (text recognition) and semantic analysis and made searchable. Thus, users can find earlier screen content by keyword or content search.
 
-From a digital forensics perspective, a Recall entry means that the captured window/application was visible on the screen at the logged time – including the content displayed at that time. It does not show, however, that the user perceived the content or interacted with it. Likewise, the absence of content does not show that it was not displayed.
+From a digital forensics perspective, a Recall entry shows that the captured window/application was visible on the screen at the logged time – including the content displayed at that time. It does not show, however, that the user perceived the content or interacted with it. Likewise, the absence of content does not show that it was not displayed.
 
 ## Key facts
 
-1. Prerequisite: Copilot+ PC hardware (NPU)
-2. Disabled by default; activation requires active user interaction (opt-in). Individual applications can additionally exclude themselves from capture
-3. Before April 2025 accessible unencrypted (but not widely distributed). Since April 2025 (general availability) encrypted via VBS enclave, decryption only via the user's Windows Hello on a running system
-4. Incognito/private browsing is hidden in the screenshot – window title changes are still recorded, however
-5. Sensitive content (passwords, ID and credit card numbers) is supposed to be filtered out by default
-6. The oldest snapshots are deleted when the storage limit is reached; optional time limit (30–180 days)
-7. Central table: `WindowCapture`; window events with timestamp and window title, snapshot events refer to the screenshot
-8. Screenshots are stored separately as JPEG (`ImageStore`), referenced from the database; they also contain EXIF data
-9. Location:  
+1. Availability: Computer with Copilot+ hardware (NPU)
+2. Prerequisites: Disabled by default; activation requires user interaction (opt-in). Individual applications can additionally exclude themselves from capture
+3. Retention: The oldest snapshots are deleted when the storage limit is reached; optional time limit (30–180 days)
+4. Format and Structure: Before April 2025 accessible unencrypted (but not widely distributed). Since April 2025 (general availability) encrypted via VBS enclave, decryption only via the user's Windows Hello on a running system
+5. Particularities and pitfalls:
+   - Incognito/private browsing is hidden in the screenshot – window title changes are still recorded, however
+   - Sensitive content (passwords, ID and credit card numbers) is supposed to be filtered out by default
+   - Central table: `WindowCapture`; window events with timestamp and window title, snapshot events refer to the screenshot
+   - Screenshots are stored separately as JPEG (`ImageStore`), referenced from the database; they also contain EXIF data
+6. Location:  
    **`%USERPROFILE%\AppData\Local\CoreAIPlatform.00\UKP\{GUID}\`** (containing: ukg.db, SemanticTextStore.sidb, SemanticImageStore.sidb, folder ImageStore)
 
 ## References

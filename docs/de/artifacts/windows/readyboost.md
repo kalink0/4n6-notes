@@ -4,7 +4,7 @@ status: reviewed
 completed: 2026-10-19
 authors: [kalink0 (Marco Neumann)]
 reviewers: [dugeonlady]
-reviewed: 2026-10-26
+reviewed: 2026-11-29
 topics: [external-devices]
 ---
 
@@ -18,12 +18,13 @@ Aus digitalforensischer Sicht belegt ein Eintrag, dass ein Datenträger mit den 
 
 ## Spezifische Kurzinformation
 
-1. Seit Windows Vista; unter Windows 11 ist ReadyBoost ausgeblendet, laut Microsoft aber weiterhin vorhanden
-2. Wird befüllt, auch wenn ReadyBoost nicht genutzt wird; auf Systemen mit SSD kann der Schlüssel fehlen, weil ReadyBoost dann deaktiviert ist
-3. Erfasst neben USB-Datenträgern auch eSATA, FireWire und lokale Nicht-Systemlaufwerke
-4. Ein Unterschlüssel je Gerät; der Name enthält Hersteller, Produkt, Geräteseriennummer, Volume-Label (falls vorhanden) und Volume-Seriennummer
-5. Die LastWrite-Zeiten der Unterschlüssel entsprechen nicht dem Anschließen des Datenträgers
-6. Ablageort:  
+1. Verfügbarkeit: Seit Windows Vista; unter Windows 11 ist ReadyBoost ausgeblendet, laut Microsoft aber weiterhin vorhanden
+2. Voraussetzungen: Keine - Wird befüllt, auch wenn ReadyBoost nicht genutzt wird; auf Systemen mit SSD kann der Schlüssel fehlen, weil ReadyBoost dann deaktiviert ist
+3. Besonderheiten und Fallstricke:
+   - Erfasst neben USB-Datenträgern auch eSATA, FireWire und lokale Nicht-Systemlaufwerke
+   - Ein Unterschlüssel je Gerät; der Name enthält Hersteller, Produkt, Geräteseriennummer, Volume-Label (falls vorhanden) und Volume-Seriennummer
+   - Die LastWrite-Zeiten der Unterschlüssel entsprechen nicht dem Anschließen des Datenträgers
+4. Ablageort:  
    **`HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\EMDMgmt`**
 
 ## Referenzen
