@@ -20,7 +20,7 @@ From a digital forensics perspective, a Recall entry shows that the captured win
 
 ## Key facts
 
-1. Availability: Computer with Copilot+ hardware (NPU)
+1. Availability: starting with Windows 11, Version 24H2; Computer with Copilot+ hardware (NPU)
 2. Prerequisites: Disabled by default; activation requires user interaction (opt-in). Individual applications can additionally exclude themselves from capture
 3. Retention: The oldest snapshots are deleted when the storage limit is reached; optional time limit (30–180 days)
 4. Format and Structure: Before April 2025 accessible unencrypted (but not widely distributed). Since April 2025 (general availability) encrypted via VBS enclave, decryption only via the user's Windows Hello on a running system

@@ -18,7 +18,7 @@ Aus digitalforensischer Sicht bedeutet ein Recall-Eintrag, dass zum protokollier
 
 ## Spezifische Kurzinformation
 
-1. Verfügbarkeit: PC mit Copilot+-Hardware (NPU)
+1. Verfügbarkeit: ab Windows 11, Version 24H2; PC mit Copilot+-Hardware (NPU)
 2. Voraussetzungen: Standardmäßig deaktiviert; Aktivierung erfordert aktive Nutzerinteraktion (Opt-in). Einzelne Anwendungen können sich zusätzlich selbst von der Erfassung ausschließen
 3. Aufbewahrung: Älteste Snapshots werden bei Erreichen des Speicherlimits gelöscht; optional zeitliche Begrenzung (30–180 Tage)
 4. Format und Struktur: Vor April 2025 unverschlüsselt zugänglich (aber nicht breit verteilt). Seit April 2025 (breite Verfügbarkeit) via VBS-Enclave verschlüsselt, Entschlüsselung nur durch Windows Hello des Nutzers am laufenden System
