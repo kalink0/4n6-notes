@@ -25,7 +25,7 @@ From a digital forensics perspective, the existence and content of a prefetch fi
 3. Format and Structure: Compressed since Windows 10 (MAM), not directly readable
 4. Timestamps: as FILETIME in UTC
 5. Particularities and pitfalls: The first execution follows from the creation date of the .pf file -> the file is written approx. 10 seconds after the start; the file name contains a hash of the program path; the same program from different paths results in separate files
-7. Location:  
+6. Location:  
    **`C:\Windows\Prefetch\*.pf`**
 
 ## References

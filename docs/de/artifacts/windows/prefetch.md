@@ -23,7 +23,7 @@ Aus digitalforensischer Sicht bedeutet die Existenz und der Inhalt einer Prefetc
 3. Format und Struktur: Seit Windows 10 komprimiert (MAM), nicht direkt lesbar
 4. Zeitstempel: als FILETIME in UTC
 5. Besonderheiten und Fallstricke: Die erste Ausführung ergibt sich aus dem Erstelldatum der .pf-Datei -> die Datei wird ca. 10 Sekunden nach dem Start geschrieben; Dateiname enthält einen Hash des Programmpfads; dasselbe Programm aus verschiedenen Pfaden ergibt getrennte Dateien
-7. Ablageort:  
+6. Ablageort:  
    **`C:\Windows\Prefetch\*.pf`**
 
 ## Referenzen

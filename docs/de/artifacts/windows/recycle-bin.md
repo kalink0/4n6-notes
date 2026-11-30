@@ -4,7 +4,7 @@ status: reviewed
 completed: 2026-10-19
 authors: [kalink0 (Marco Neumann)]
 reviewers: [dugeonlady]
-reviewed: 2026-10-26
+reviewed: 2026-11-29
 topics: [file-existence]
 ---
 
@@ -18,13 +18,14 @@ Aus digitalforensischer Sicht kann anhand der Dateien im Recycle Bin gesagt werd
 
 ## Spezifische Kurzinformation
 
-1. Ab Windows Vista; ein Recycle Bin pro Laufwerk
-2. Je gelöschter Datei eine $I-Datei (Metadaten) und eine $R-Datei (Inhalt)
-3. Löschzeitpunkt in UTC
-4. Für das Dateisystem FAT32 wird kein Bezug zum Nutzerkonto gespeichert
-5. Beim Wiederherstellen wird nur die $R-Datei entfernt, die $I-Datei bleibt erhalten
-6. Löschen über Shift+Entf, PowerShell oder CMD hinterlässt keine Spuren im Recycle Bin
-7. Ablageort:  
+1. Verfügbarkeit: Ab Windows Vista; ein Recycle Bin pro Laufwerk
+2. Format und Struktur: Je gelöschter Datei eine $I-Datei (Metadaten) und eine $R-Datei (Inhalt)
+3. Zeitstempel: Löschzeitpunkt in UTC
+4. Besonderheiten und Fallstricke:
+   - Für das Dateisystem FAT32 wird kein Bezug zum Nutzerkonto gespeichert
+   - Beim Wiederherstellen wird nur die $R-Datei entfernt, die $I-Datei bleibt erhalten
+   - Löschen über Shift+Entf, PowerShell oder CMD hinterlässt keine Spuren im Recycle Bin
+5. Ablageort:  
    NTFS: **`{DRIVE}:\$Recycle.Bin\{USER_SID}`**  
    FAT32: **`{DRIVE}:\$Recycle.Bin`**
 

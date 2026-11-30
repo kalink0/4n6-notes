@@ -4,7 +4,7 @@ status: reviewed
 completed: 2026-10-19
 authors: [kalink0 (Marco Neumann)]
 reviewers: [dugeonlady]
-reviewed: 2026-10-26
+reviewed: 2026-11-29
 topics: [program-execution]
 ---
 
@@ -18,15 +18,16 @@ Aus digitalforensischer Sicht bedeutet ein Recall-Eintrag, dass zum protokollier
 
 ## Spezifische Kurzinformation
 
-1. Voraussetzung: Copilot+-PC-Hardware (NPU)
-2. Standardmäßig deaktiviert; Aktivierung erfordert aktive Nutzerinteraktion (Opt-in). Einzelne Anwendungen können sich zusätzlich selbst von der Erfassung ausschließen
-3. Vor April 2025 unverschlüsselt zugänglich (aber nicht breit verteilt). Seit April 2025 (breite Verfügbarkeit) via VBS-Enclave verschlüsselt, Entschlüsselung nur durch Windows Hello des Nutzers am laufenden System
-4. Inkognito-/Privates Browsing wird im Screenshot ausgeblendet – Fenstertitel-Änderungen werden aber weiterhin erfasst
-5. Sensible Inhalte (Passwörter, Ausweis- und Kreditkartennummern) sollen standardmäßig herausgefiltert werden
-6. Älteste Snapshots werden bei Erreichen des Speicherlimits gelöscht; optional zeitliche Begrenzung (30–180 Tage)
-7. Zentrale Tabelle: `WindowCapture`; Fensterereignisse mit Zeitstempel und Fenstertitel, Snapshot-Ereignisse verweisen auf den Screenshot
-8. Screenshots liegen als JPEG separat vor (`ImageStore`), referenziert aus der Datenbank; enthalten zusätzlich EXIF-Daten
-9. Ablageort:  
+1. Verfügbarkeit: ab Windows 11, Version 24H2; PC mit Copilot+-Hardware (NPU)
+2. Voraussetzungen: Standardmäßig deaktiviert; Aktivierung erfordert aktive Nutzerinteraktion (Opt-in). Einzelne Anwendungen können sich zusätzlich selbst von der Erfassung ausschließen
+3. Aufbewahrung: Älteste Snapshots werden bei Erreichen des Speicherlimits gelöscht; optional zeitliche Begrenzung (30–180 Tage)
+4. Format und Struktur: Vor April 2025 unverschlüsselt zugänglich (aber nicht breit verteilt). Seit April 2025 (breite Verfügbarkeit) via VBS-Enclave verschlüsselt, Entschlüsselung nur durch Windows Hello des Nutzers am laufenden System
+5. Besonderheiten und Fallstricke:
+   - Inkognito-/Privates Browsing wird im Screenshot ausgeblendet – Fenstertitel-Änderungen werden aber weiterhin erfasst
+   - Sensible Inhalte (Passwörter, Ausweis- und Kreditkartennummern) sollen standardmäßig herausgefiltert werden
+   - Zentrale Tabelle: `WindowCapture`; Fensterereignisse mit Zeitstempel und Fenstertitel, Snapshot-Ereignisse verweisen auf den Screenshot
+   - Screenshots liegen als JPEG separat vor (`ImageStore`), referenziert aus der Datenbank; enthalten zusätzlich EXIF-Daten
+6. Ablageort:  
    **`%USERPROFILE%\AppData\Local\CoreAIPlatform.00\UKP\{GUID}\`** (darin: ukg.db, SemanticTextStore.sidb, SemanticImageStore.sidb, Ordner ImageStore)
 
 ## Referenzen
