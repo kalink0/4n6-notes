@@ -1,8 +1,10 @@
 ---
 title: "Windows Registry"
-status: complete
+status: reviewed
 completed: 2026-10-19
 authors: [kalink0 (Marco Neumann)]
+reviewers: [dugeonlady]
+reviewed: 2026-12-03
 topics: [system-config]
 ---
 
@@ -12,18 +14,18 @@ topics: [system-config]
 
 Die Windows Registry ist die zentrale Konfigurationsdatenbank von Windows-Betriebssystemen. Sie enthält u.a. Daten zu Benutzerprofilen, Systemhardware, installierten Programmen, Netzwerkverbindungen, Spuren angeschlossener USB-Geräte und zuletzt geöffneten Dateien.
 
-Die digitalforensische Bedeutung der jeweiligen Daten muss individuell nach Schlüssel/Typ bewertet werden – die Registry ist kein einzelnes Artefakt, sondern ein Container für eine Vielzahl unabhängiger forensischer Fragestellungen.
+Die digitalforensische Bedeutung der jeweiligen Daten muss individuell nach Schlüssel/Typ bewertet werden – die Registry ist kein einzelnes Artefakt, sondern ein Container für eine Vielzahl unabhängiger forensischer Artefakte.
 
 ## Spezifische Kurzinformation
 
 1. Man unterscheidet Hives mit eigener Backing-File im Dateisystem und Root Keys, die zur Laufzeit vom System zusammengesetzt werden und keine eigene Datei besitzen:
    - **HKEY_CURRENT_USER (HKCU)** ist ein Alias auf `HKEY_USERS\{USER_SID}`. In einem Offline-Image sind die einzelnen `NTUSER.DAT`-Dateien der Profile maßgeblich.
-   - **HKEY_CLASSES_ROOT (HKCR)** ist eine zur Laufzeit gemergte Sicht aus `HKLM\Software\Classes` und `HKCU\Software\Classes` (User-Einträge haben Vorrang vor System-Einträgen).
+   - **HKEY_CLASSES_ROOT (HKCR)** ist eine zur Laufzeit zusammengesetzte Sicht aus `HKLM\Software\Classes` und `HKCU\Software\Classes` (User-Einträge haben Vorrang vor System-Einträgen).
    - **HKEY_CURRENT_CONFIG (HKCC)** verweist auf `HKLM\SYSTEM\CurrentControlSet\Hardware Profiles\Current`.
 2. **`HKLM\HARDWARE`** wird beim Systemstart dynamisch aus der Hardwareerkennung aufgebaut und besitzt keine Backing-File – nur per Live-Akquise erfassbar.
 3. SAM, SECURITY, SOFTWARE und SYSTEM laden früh im Bootprozess. **NTUSER.DAT und UsrClass.dat laden erst beim Logon** des jeweiligen Users
 4. Zeitstempel nur pro Schlüssel (LastWrite, UTC), nicht pro Wert
-5. Zu jedem Hive gehörige `.LOG1`**/**`.LOG2`**-Dateien** (Transaktions-/Journal-Dateien) enthalten "dirty pages" – Änderungen, die noch nicht in den Haupt-Hive committet wurden; seit Windows 8.1 oft auch ältere Transaktionen
+5. Zu jedem Hive gehörige `.LOG1`**/**`.LOG2`**-Dateien** (Transaktions-/Journal-Dateien) enthalten "dirty pages" – Änderungen, die noch nicht in den Haupt-Hive geschrieben wurden; seit Windows 8.1 oft auch ältere Transaktionen
 6. Gelöschte Schlüssel und Werte können im Hive verbleiben
 7. Historische Registry-Stände können ergänzend über **RegBack** (`C:\Windows\System32\config\RegBack`, seit Windows 10 1803 standardmäßig deaktiviert (reaktivierbar über EnablePeriodicBackup) – sonst nur leere Platzhalter) oder über Volume Shadow Copies vorliegen.
 8. Ablageort:  
