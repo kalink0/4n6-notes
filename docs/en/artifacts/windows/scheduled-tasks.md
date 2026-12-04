@@ -1,10 +1,12 @@
 ---
 title: "Scheduled tasks"
-status: complete
+status: reviewed
 completed: 2026-11-08
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-03
 topics: [persistence, program-execution]
 ---
 

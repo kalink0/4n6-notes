@@ -1,10 +1,12 @@
 ---
 title: "Windows Registry"
-status: complete
+status: reviewed
 completed: 2026-10-26
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-03
 topics: [system-config]
 ---
 
@@ -14,18 +16,18 @@ topics: [system-config]
 
 The Windows Registry is the central configuration database of Windows operating systems. Among other things, it contains data on user profiles, system hardware, installed programs, network connections, traces of connected USB devices and recently opened files.
 
-The digital forensic meaning of the respective data has to be assessed individually by key/type – the registry is not a single artifact but a container for a large number of independent forensic questions.
+During digital forensic analysis, the meaning of the respective data has to be assessed individually by key/type. That means the registry is not a single artifact but a container for numerous independent forensic artifacts.
 
 ## Key facts
 
 1. A distinction is made between hives with their own backing file in the file system and root keys that are assembled by the system at runtime and have no file of their own:
-   - **HKEY_CURRENT_USER (HKCU)** is an alias for `HKEY_USERS\{USER_SID}`. In an offline image, the individual `NTUSER.DAT` files of the profiles are authoritative.
+   - **HKEY_CURRENT_USER (HKCU)** is an alias for `HKEY_USERS\{USER_SID}`. In an offline image, the individual `NTUSER.DAT` files of the profiles are determinant.
    - **HKEY_CLASSES_ROOT (HKCR)** is a view merged at runtime from `HKLM\Software\Classes` and `HKCU\Software\Classes` (user entries take precedence over system entries).
    - **HKEY_CURRENT_CONFIG (HKCC)** points to `HKLM\SYSTEM\CurrentControlSet\Hardware Profiles\Current`.
 2. **`HKLM\HARDWARE`** is built dynamically from hardware detection at system start and has no backing file – it can only be captured via live acquisition.
 3. SAM, SECURITY, SOFTWARE and SYSTEM load early in the boot process. **NTUSER.DAT and UsrClass.dat only load at logon** of the respective user
 4. Timestamps only per key (LastWrite, UTC), not per value
-5. The `.LOG1`**/**`.LOG2` **files** belonging to each hive (transaction/journal files) contain "dirty pages" – changes that have not yet been committed to the main hive; since Windows 8.1 often also older transactions
+5. The `.LOG1`**/**`.LOG2` **files** belonging to each hive (transaction/journal files) contain "dirty pages" – changes that have not yet been written to the main hive; since Windows 8.1 often also older transactions
 6. Deleted keys and values can remain in the hive
 7. Historical registry states may additionally be available via **RegBack** (`C:\Windows\System32\config\RegBack`, disabled by default since Windows 10 1803 (can be re-enabled via EnablePeriodicBackup) – otherwise only empty placeholders) or via Volume Shadow Copies.
 8. Location:  
