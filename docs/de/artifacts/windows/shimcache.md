@@ -1,8 +1,10 @@
 ---
 title: "ShimCache - AppCompatCache"
-status: complete
+status: reviewed
 completed: 2026-10-20
 authors: [kalink0 (Marco Neumann)]
+reviewers: [dugeonlady]
+reviewed: 2026-12-05
 topics: [program-execution, file-existence]
 ---
 
@@ -12,18 +14,18 @@ topics: [program-execution, file-existence]
 
 Der ShimCache ist ein Feature in Windows-Systemen um die Ausführung von älteren Programmen auf den neuesten Windows-Systemen zu gewährleisten.
 
-Es können der Dateipfad, der Dateiname, die Dateigröße (nur Windows XP/Server 2003) und das letzte Änderungsdatum abgelesen werden.
+Es werden der Dateipfad, der Dateiname, die Dateigröße (nur Windows XP/Server 2003) und das letzte Änderungsdatum gespeichert.
 
 Aus digitalforensischer Sicht bedeuten Einträge im Shimcache, dass:
 
-1. Wenn das Feld "Is Executed" wahr ist: die Datei mit dem angegeben Namen unter dem angegeben Pfad auf dem System ausgeführt wurde
+1. Wenn das Feld "Is Executed" wahr ist: die Datei mit dem angegebenen Namen unter dem angegebenen Pfad auf dem System ausgeführt wurde
 2. Wenn das Feld "Is Executed" falsch ist: die Datei mit dem angegebenen Namen sich unter dem angegebenen Pfad befunden hat
 
 Es kann anhand dieses Artefakts keine Aussage zum genauen Zeitpunkt getroffen werden - jedoch sehr wohl zur zeitlichen Reihenfolge der Ereignisse.
 
 ## Spezifische Kurzinformation
 
-1. Aktuelle/neue ShimCaches werden erst beim Neustart/Herunterfahren des Systems in die Registry geschrieben
+1. Aktualisierte/neue ShimCaches werden erst beim Neustart/Herunterfahren des Systems in die Registry geschrieben
 2. Der ShimCache beinhaltet bis zu 1024 Einträge
 3. Das Feld "Is Executed" gibt es erst ab Windows Vista
 4. Ablageort (Registry):  

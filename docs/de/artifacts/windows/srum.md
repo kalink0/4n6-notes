@@ -1,8 +1,10 @@
 ---
 title: "SRUM - System Resource Utilization Monitor"
-status: complete
+status: reviewed
 completed: 2026-10-20
 authors: [kalink0 (Marco Neumann)]
+reviewers: [dugeonlady]
+reviewed: 2026-12-05
 topics: [program-execution, network]
 ---
 
@@ -10,17 +12,16 @@ topics: [program-execution, network]
 
 ## Bedeutung
 
-Der System Resource Utilization Monitor ist ein Feature in modernen Windows Betriebssystemen. Es dient dazu Informationen zu ausgeführten Programmen und deren Ressourcennutzung zu überwachen. Es werden mitunter Informationen zur Netzwerknutzung (Datenmenge, verwendete Netzwerke, verwendete Netzwerkadapter), Systemnutzung (Dateipfad, CPU-Nutzung, Datenmenge) und genutztes Nutzerkonto gespeichert.
+Der System Resource Utilization Monitor ist ein Feature in modernen Windows Betriebssystemen. Es dient dazu Informationen zu ausgeführten Programmen und deren Ressourcennutzung zu überwachen. Es werden mitunter Informationen zur Netzwerknutzung (Datenmenge, verwendete Netzwerke, verwendete Netzwerkadapter), Systemnutzung (Dateipfad, CPU-Nutzung, Datenmenge) und verwendetes Nutzerkonto gespeichert.
 
-Aus digitalforensischer Sicht geben Einträge des SRUM Aufschluss über ausgeführte Programme, deren Ressourcenverbrauch und welches Nutzerkonto das Programm ausgeführt hat. Die Genauigkeit der Ausführung liegt bei standardmäßig 60 Minuten. Ein aufgeführtes Programm ist daher mit den angegeben Daten in dem Zeitraum und mit den Nutzerkonto aktiv gewesen. Für das Zeitfenster werden die entsprechenden Ressourcen (z.B. hochgeladene Datenmenge) angegeben.
+Aus digitalforensischer Sicht geben Einträge des SRUM Aufschluss über ausgeführte Programme, deren Ressourcenverbrauch und welches Nutzerkonto das Programm ausgeführt hat. Die Genauigkeit der Ausführung liegt bei standardmäßig 60 Minuten. Ein aufgeführtes Programm ist daher mit den angegebenen Daten in diesem Zeitraum und unter dem Nutzerkonto aktiv gewesen. Für das Zeitfenster werden die genutzten Ressourcen (z.B. hochgeladene Datenmenge) angegeben.
 
 ## Spezifische Kurzinformation
 
-1. Verfügbar ab Windows 8
-2. Zeitfenster für das Erstellen von Einträgen liegt bei standardmäßig 60 Minuten - eine genauere Aussage über die Ressourcennutzung ist daher nicht möglich
-3. Ablagedauer beträgt etwa 30 - 60 Tage.
-4. Infomation werden nicht SOFORT in die Datenbank geschrieben. Es liegen noch nicht geschriebene Daten in der Registry vor. Die Registry dient als temporärer Speicher.
-5. Ablageort:  
+1. Verfügbarkeit: ab Windows 8
+2. Aufbewahrung: etwa 30 - 60 Tage.
+3. Besonderheiten und Fallstricke: Zeitfenster für das Erstellen von Einträgen liegt bei standardmäßig 60 Minuten - eine genauere Aussage über die Ressourcennutzung ist daher nicht möglich. Informationen werden NICHT SOFORT in die Datenbank geschrieben - es liegen noch nicht geschriebene Daten in der Registry vor. Die Registry dient als temporärer Speicher.
+4. Ablageort:  
    Temporär (Registry): **`HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SRUM`**  
    Persistiert: **`C:\Windows\System32\sru\SRUDB.dat`**
 

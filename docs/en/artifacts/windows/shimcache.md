@@ -1,10 +1,12 @@
 ---
 title: "ShimCache - AppCompatCache"
-status: complete
+status: reviewed
 completed: 2026-10-26
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-05
 topics: [program-execution, file-existence]
 ---
 
@@ -14,23 +16,23 @@ topics: [program-execution, file-existence]
 
 The ShimCache is a feature in Windows systems that ensures older programs can run on the latest Windows systems.
 
-The file path, the file name, the file size (Windows XP/Server 2003 only) and the last modification date can be read.
+The file path, the file name, the file size (Windows XP/Server 2003 only) and the last modification date are stored.
 
-From a digital forensics perspective, entries in the ShimCache mean that:
+From a digital forensics perspective, entries in the ShimCache show that:
 
 1. If the field "Is Executed" is true: the file with the given name was executed on the system under the given path
-2. If the field "Is Executed" is false: the file with the given name was located under the given path
+2. If the field "Is Executed" is false: the file with the given name was located at the given path
 
-This artifact does not allow a statement about the exact time - but it does allow one about the chronological order of the events.
+This artifact does not allow a conlcusion about the exact execution time - but it does allow one about the chronological order of events.
 
 ## Key facts
 
-1. Current/new ShimCaches are only written to the registry when the system is restarted/shut down
+1. Updated/new ShimCaches are only written to the registry when the system is restarted/shut down
 2. The ShimCache contains up to 1024 entries
 3. The field "Is Executed" only exists from Windows Vista
 4. Location (registry):  
    Windows XP: **`HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\AppCompatibility\AppCompatCache`**  
-   From Windows Vista: **`HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\AppCompatCache\AppCompatCache`**
+   Starting with Windows Vista: **`HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\AppCompatCache\AppCompatCache`**
 
 ## References
 
