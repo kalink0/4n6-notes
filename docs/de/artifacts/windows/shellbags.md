@@ -1,8 +1,10 @@
 ---
 title: "Shellbags"
-status: complete
+status: reviewed
 completed: 2026-10-20
 authors: [kalink0 (Marco Neumann)]
+reviewers: [dugeonlady]
+reviewed: 2026-12-05
 topics: [file-access]
 ---
 
@@ -10,16 +12,16 @@ topics: [file-access]
 
 ## Bedeutung
 
-Shellbags werden in modernen Windows Systemen (ab Windows XP) verwendet um die Ordnerstruktur für vom Nutzerkonto besuchte Ordner zu speichern. Ziel ist es, die Ordnerstruktur so anzuzeigen, wie das Nutzerkonto es präferiert. Es werden Daten wie Ordnernamen und Datum des Aufrufs gespeichert.
+Shellbags werden in modernen Windows Systemen (ab Windows XP) verwendet um die Ansichtseinstellungen für vom Nutzerkonto besuchte Ordner zu speichern. Ziel ist es, die Ordnerstruktur so anzuzeigen, wie das Nutzerkonto es präferiert. Es werden Daten wie Ordnernamen und Datum des Aufrufs gespeichert.
 
-Aus digitalforensischer Sicht bedeuten abgelegte Shellbags, dass der Nutzeraccount aktiv zu dem angegeben Zeitpunkt über den Windows Explorer (auch Öffnen-/Speichern-Dialoge in Apps) in der Ordnerstruktur navigiert hat. Es kann nich gesagt werden, was in Dateien gespeichert war/ist oder ob diese vom Nuzerkonto geöffnet wurden. Es kann nicht gesagt werden, auf welchem Weg zu einem Ordner navigiert wurde. Es kann gesagt werden, dass zum Zeitpunkt der Navigation die Ordner mit den in den Shellbags vorliegenden Daten namentlich übereinstimmten.
+Aus digitalforensischer Sicht bedeuten abgelegte Shellbags, dass der Nutzeraccount aktiv zu dem angegebenen Zeitpunkt über den Windows Explorer (auch Öffnen-/Speichern-Dialoge in Apps) in der Ordnerstruktur navigiert hat. Es kann nicht gesagt werden, was in Dateien gespeichert war/ist oder ob diese vom Nutzerkonto geöffnet wurden. Es kann nicht gesagt werden, auf welchem Weg zu einem Ordner navigiert wurde. Es kann gesagt werden, dass zum Zeitpunkt der Navigation der Ordnername mit den in den Shellbags vorliegenden Daten übereinstimmten.
 
 ## Spezifische Kurzinformation
 
 1. Nur Ordner, welche mit dem Windows Explorer (auch Öffnen-/Speichern-Dialoge in Apps) geöffnet wurden, landen in den Shellbags
-2. Shellbags bleiben erhalten, auch wenn der eigentliche Dateipfad nicht mehr exisitiert (Löschung, Abziehen externer Datenspeicher)
+2. Shellbags bleiben erhalten, auch wenn der eigentliche Dateipfad nicht mehr existiert (Löschung, Abziehen externer Datenspeicher)
 3. Ab Windows 11 22H2 werden auch Archive (ZIP, 7-ZIP, RAR, TAR, GZIP) unterstützt
-4. In Windows Store Apps werden ggf. zusätzlich Shellbags erzeugt. Diese liegen in eigenen User.dat und UserClasses.dat in der jeweiligen Windows App Verzeichnis-Struktur
+4. In Windows Store Apps werden ggf. zusätzliche Shellbags erzeugt. Diese liegen in eigenen User.dat und UserClasses.dat in der jeweiligen Windows App Verzeichnis-Struktur
 5. Ablageorte (Registry):  
    Bis Windows XP, NTUSER.dat: **`HKCU\Software\Microsoft\Windows\ShellNoRoam\BagMRU`**  
    Bis Windows XP, NTUSER.dat: **`HKCU\Software\Microsoft\Windows\ShellNoRoam\Bags`**  

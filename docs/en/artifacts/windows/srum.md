@@ -1,10 +1,12 @@
 ---
 title: "SRUM - System Resource Utilization Monitor"
-status: complete
+status: reviewed
 completed: 2026-10-26
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-05
 topics: [program-execution, network]
 ---
 
@@ -12,17 +14,16 @@ topics: [program-execution, network]
 
 ## Meaning
 
-The System Resource Utilization Monitor is a feature in modern Windows operating systems. It serves to monitor information on executed programs and their resource usage. Among other things, information on network usage (amount of data, networks used, network adapters used), system usage (file path, CPU usage, amount of data) and the user account used is stored.
+The System Resource Utilization Monitor is a feature in modern Windows operating systems. It serves to monitor information on executed programs and their resource usage. Among other things, information on network usage (amount of data sent / received, networks used, network adapters used), system usage (file path, CPU usage, amount of data read / written) and the executing user account is stored.
 
-From a digital forensics perspective, SRUM entries provide information about executed programs, their resource consumption and which user account executed the program. The accuracy of the execution is 60 minutes by default. A listed program was therefore active with the given data in the period and with the user account. For the time window, the corresponding resources (e.g. amount of data uploaded) are given.
+From a digital forensics perspective, SRUM entries provide information about executed programs, their resource consumption and which user account executed the program. The accuracy of the execution is 60 minutes by default. A listed program was therefore active with the given data in this timeframe and under the user account. For the timeframe, the used resources (e.g. amount of data uploaded) are given.
 
 ## Key facts
 
-1. Available from Windows 8
-2. The time window for creating entries is 60 minutes by default - a more precise statement about resource usage is therefore not possible
-3. Retention is about 30 - 60 days.
-4. Information is not written to the database IMMEDIATELY. Data not yet written is held in the registry. The registry serves as temporary storage.
-5. Location:  
+1. Availability: starting with Windows 8
+2. Retention: about 30 - 60 days.
+3. Particularities and pitfalls: The timeframe for creating entries is 60 minutes by default - a more precise statement about resource usage is therefore not possible. Information is NOT written to the database IMMEDIATELY - data not yet written is held in the registry. The registry serves as temporary storage.
+4. Location:  
    Temporary (registry): **`HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SRUM`**  
    Persisted: **`C:\Windows\System32\sru\SRUDB.dat`**
 
