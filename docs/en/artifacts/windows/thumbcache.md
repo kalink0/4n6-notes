@@ -1,6 +1,6 @@
 ---
 title: "Thumbcache"
-status: revieweds
+status: reviewed
 completed: 2026-10-26
 authors: [kalink0 (Marco Neumann)]
 translation: human

@@ -1,6 +1,6 @@
 ---
 title: "Windows Timeline"
-status: revewed
+status: reviewed
 completed: 2026-10-20
 authors: [kalink0 (Marco Neumann)]
 reviewers: [dugeonlady]
