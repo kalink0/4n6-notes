@@ -1,8 +1,10 @@
 ---
 title: "Sysmon"
-status: complete
+status: reviewed
 completed: 2026-10-20
 authors: [kalink0 (Marco Neumann)]
+reviewers: [dugeonlady]
+reviewed: 2026-12-06
 topics: [program-execution, network, file-existence, persistence]
 ---
 
@@ -10,16 +12,16 @@ topics: [program-execution, network, file-existence, persistence]
 
 ## Bedeutung
 
-Sysmon (System Monitor) ist ein Windows-Systemdienst und Gerätetreiber von Microsoft (Sysinternals), der nach Installation dauerhaft im System verbleibt und detaillierte Prozess-, Datei-, Netzwerk- und Registry-Aktivitäten protokolliert. Im Gegensatz zu den Windows-Standard-Eventlogs ist Sysmon **standardmäßig nicht aktiv** und muss separat installiert (Sysinternals) bzw. aktiviert (ab Windows 11/Server 2025 als optionales Feature) und konfiguriert werden – die Verfügbarkeit von Sysmon-Daten auf einem untersuchten System ist daher nicht garantiert, sondern hängt vom vorherigen Einsatz (i.d.R. durch die betroffene Organisation, z.B. im Rahmen von EDR/Monitoring) ab.
+Sysmon (System Monitor) ist ein Windows-Systemdienst und Gerätetreiber von Microsoft (Sysinternals), der nach Installation dauerhaft im System verbleibt und detaillierte Prozess-, Datei-, Netzwerk- und Registry-Aktivitäten protokolliert. Im Gegensatz zu den Windows-Standard-Eventlogs ist Sysmon **standardmäßig nicht aktiv** und muss separat installiert (Sysinternals) bzw. aktiviert (ab Windows 11/Server 2025 als optionales Feature) und konfiguriert werden. Die Verfügbarkeit von Sysmon-Daten auf einem untersuchten System ist daher nicht garantiert, sondern hängt vom vorherigen Einsatz (i.d.R. durch die betroffene Organisation, z.B. im Rahmen von EDR/Monitoring) ab.
 
-Aus digitalforensischer Sicht liefert Sysmon – sofern vorab installiert und aktiv – eine deutlich granularere Sicht auf Systemaktivität als die Windows-Bordmittel, u.a. mit vollständigen Kommandozeilen, Hash-Werten ausgeführter Dateien und Eltern-Kind-Prozessbeziehungen.
+Aus digitalforensischer Sicht liefert Sysmon – sofern vorab installiert und aktiv – eine deutlich granularere Sicht auf Systemaktivität als die Windows-Bordmittel, u.a. mit vollständigen Kommandozeilenbefehlen, Hash-Werten ausgeführter Dateien und Eltern-Kind-Prozessbeziehungen.
 
 ## Spezifische Kurzinformation
 
 1. Sysmon ist Teil der **Sysinternals-Suite** (Microsoft); seit 2026 zusätzlich als optionales Feature in Windows 11/Server 2025 enthalten, standardmäßig deaktiviert
 2. Läuft als Systemdienst und Kernel-Treiber; Protokollierungsumfang hängt von der XML-Konfiguration ab und ist je Installation unterschiedlich
 3. Events landen in einem eigenen Eventlog-Kanal: `Microsoft-Windows-Sysmon/Operational` (nicht im klassischen Security-Log).
-4. Liefert u.a. vollständige Kommandozeilen, Hash-Werte ausgeführter Dateien sowie Eltern-Prozess-Informationen
+4. Liefert u.a. vollständige Kommandozeilenbefehle, Hash-Werte ausgeführter Dateien sowie Eltern-Prozess-Informationen
 5. Ablageort:  
    Eventlog: **`%SystemRoot%\System32\Winevt\Logs\Microsoft-Windows-Sysmon%4Operational.evtx`**  
    Binary: **`%SystemRoot%\Sysmon64.exe`** (Name bei Installation änderbar)  
@@ -37,7 +39,7 @@ Aus digitalforensischer Sicht liefert Sysmon – sofern vorab installiert und ak
 
 | Event-ID | Ereignis | Ein Eintrag belegt, dass … |
 |---|---|---|
-| 1 | Process Create | ein Prozess mit dem angegebenen Image, der Kommandozeile und dem Elternprozess unter dem angegebenen Benutzerkonto gestartet wurde |
+| 1 | Process Create | ein Prozess mit dem angegebenen Image, Kommandozeilenbefehl und Elternprozess unter dem angegebenen Benutzerkonto gestartet wurde |
 | 2 | File creation time changed | ein Prozess den Erstellungszeitstempel einer Datei geändert hat (alter und neuer Wert) |
 | 3 | Network connection | ein Prozess eine TCP-/UDP-Verbindung mit den angegebenen Quell- und Zieladressen hatte |
 | 4 | Sysmon service state changed | der Sysmon-Dienst gestartet oder gestoppt wurde |

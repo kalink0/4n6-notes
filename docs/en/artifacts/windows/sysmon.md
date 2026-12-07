@@ -1,10 +1,12 @@
 ---
 title: "Sysmon"
-status: complete
+status: reviewed
 completed: 2026-10-26
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-06
 topics: [program-execution, network, file-existence, persistence]
 ---
 
@@ -12,7 +14,7 @@ topics: [program-execution, network, file-existence, persistence]
 
 ## Meaning
 
-Sysmon (System Monitor) is a Windows system service and device driver from Microsoft (Sysinternals) that remains permanently in the system after installation and logs detailed process, file, network and registry activity. Unlike the standard Windows event logs, Sysmon is **not active by default** and must be installed separately (Sysinternals) or enabled (from Windows 11/Server 2025 as an optional feature) and configured – the availability of Sysmon data on an examined system is therefore not guaranteed but depends on prior use (usually by the organisation concerned, e.g. as part of EDR/monitoring).
+Sysmon (System Monitor) is a Windows system service and device driver from Microsoft (Sysinternals). After installation, it remains permanently in the system and logs detailed process, file, network and registry activity. Unlike the standard Windows event logs, Sysmon is **not active by default** and must be installed separately (Sysinternals) or enabled (from Windows 11/Server 2025 as an optional feature) and configured. The availability of Sysmon data on an examined system is therefore not guaranteed but depends on prior use (usually by the organisation concerned, e.g. as part of EDR/monitoring).
 
 From a digital forensics perspective, Sysmon – if installed and active beforehand – provides a much more granular view of system activity than the built-in Windows tools, including full command lines, hash values of executed files and parent-child process relationships.
 

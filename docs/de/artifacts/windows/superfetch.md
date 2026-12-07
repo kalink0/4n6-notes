@@ -1,8 +1,10 @@
 ---
 title: "Superfetch"
-status: complete
+status: reviewed
 completed: 2026-10-19
 authors: [kalink0 (Marco Neumann)]
+reviewers: [dugeonlady]
+reviewed: 2026-12-06
 topics: [program-execution]
 ---
 
@@ -16,13 +18,11 @@ Aus digitalforensischer Sicht belegen Einträge, dass Programme und Dateien auf 
 
 ## Spezifische Kurzinformation
 
-1. Seit Windows Vista; seit Windows 10 Teil des Dienstes SysMain
-2. Auf Systemen mit SSD teils deaktiviert
-3. Erfasst die Nutzung aller Benutzer des Systems, neben Programmen auch Pfade von Libraries und Konfigurationsdateien
-4. Die meisten Datenbanken werden erst beim Beenden des Dienstes geschrieben, AgAppLaunch.db beim Start
-5. Auf neueren Systemen komprimiert (Dateiendung .db.trx), nicht direkt lesbar
-6. Format nur teilweise dokumentiert
-7. Ablageort:  
+1. Verfügbarkeit: Seit Windows Vista; seit Windows 10 Teil des Dienstes SysMain
+2. Voraussetzungen: Auf Systemen mit SSD teils deaktiviert
+3. Format und Struktur: Format nur teilweise dokumentiert. Auf neueren Systemen komprimiert (Dateiendung .db.trx), nicht direkt lesbar
+4. Besonderheiten und Fallstricke: Erfasst die Nutzung aller Benutzer des Systems, neben Programmen auch Pfade von Libraries und Konfigurationsdateien. Die meisten Datenbanken werden erst beim Beenden des Dienstes geschrieben, AgAppLaunch.db beim Start
+5. Ablageort:  
    **`C:\Windows\Prefetch\Ag*.db`**  
    **`C:\Windows\Prefetch\Ag*.db.trx`**
 
