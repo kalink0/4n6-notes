@@ -19,11 +19,11 @@ Ein Benutzer kann auch selbst Einträge an z.B. das Startmenü "anpinnen" - dies
 Aus digitalforensischer Sicht bedeutet die Existenz von Jumplists folgendes:
 
 1. Bei den automatisch generierten Einträgen:
-   1. Der Nutzeraccount hat zum angegeben Zeitpunkt (Zuletzt zugegriffen) zuletzt die angegebene Zieldatei (gemäß dem Dateinamen) aufgerufen/gestartet.
-   2. Der Nutzeraccount hat zum angegeben Zeitpunkt (Erstelldatum) die Datei/das Programm zum ersten Mal aufgerufen. Das System hat somit den Eintrag erstellt.
+    1. Der Nutzeraccount hat zum angegeben Zeitpunkt (Zuletzt zugegriffen) zuletzt die angegebene Zieldatei (gemäß dem Dateinamen) aufgerufen/gestartet.
+    2. Der Nutzeraccount hat zum angegeben Zeitpunkt (Erstelldatum) die Datei/das Programm zum ersten Mal aufgerufen. Das System hat somit den Eintrag erstellt.
 2. Bei den manuell angelegten Einträgen:
-   1. Der Nutzeraccount hat zum angegeben Zeitpunkt (Zuletzt zugegriffen) zuletzt die angegebene Zieldatei (gemäß dem Dateinamen) aufgerufen/gestartet.
-   2. Der Nutzeraccount hat zum angegeben Zeitpunkt (Erstelldatum) die Datei/das Programm aktiv "angepinnt". Dies kann auch im Zuge einer Programminstallation durchgeführt werden.
+    1. Der Nutzeraccount hat zum angegeben Zeitpunkt (Zuletzt zugegriffen) zuletzt die angegebene Zieldatei (gemäß dem Dateinamen) aufgerufen/gestartet.
+    2. Der Nutzeraccount hat zum angegeben Zeitpunkt (Erstelldatum) die Datei/das Programm aktiv "angepinnt". Dies kann auch im Zuge einer Programminstallation durchgeführt werden.
 
 ## Spezifische Kurzinformation
 

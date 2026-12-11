@@ -44,8 +44,8 @@ Die Tabelle enthält nur eine Auswahl häufig relevanter Ereignisse; Windows pro
 ## Spezifische Kurzinformation
 
 1. Aufbewahrung: Standardgröße der Hauptprotokolle ca. 20 MB; ist sie erreicht, werden die ältesten Einträge überschrieben, alternativ archiviert Windows das volle Protokoll als `Archive-*.evtx`
-2. Format und Struktur: Eine Datei pro Protokoll; neben Application, Security und System zahlreiche weitere Protokolle von Diensten und Anwendungen (im Dateinamen `%4` statt `/`)
-   Ab Windows Vista: EVTX Format
+2. Format und Struktur: Eine Datei pro Protokoll; neben Application, Security und System zahlreiche weitere Protokolle von Diensten und Anwendungen (im Dateinamen `%4` statt `/`)  
+   Ab Windows Vista: EVTX Format  
    Bis Windows XP / Server 2003: EVT Format
 3. Zeitstempel: in UTC
 4. Besonderheiten und Fallstricke: Viele Security-Ereignisse entstehen nur bei entsprechend gesetzter Überwachungsrichtlinie, z. B. Prozessstart (4688, die Befehlszeile zusätzlich) und geplante Tasks (4698). Ein Protokoll lässt sich nur vollständig löschen, und das Löschen wird selbst protokolliert (1102 bzw. 104)

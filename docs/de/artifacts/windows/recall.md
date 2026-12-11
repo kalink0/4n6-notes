@@ -23,10 +23,10 @@ Aus digitalforensischer Sicht bedeutet ein Recall-Eintrag, dass zum protokollier
 3. Aufbewahrung: Älteste Snapshots werden bei Erreichen des Speicherlimits gelöscht; optional zeitliche Begrenzung (30–180 Tage)
 4. Format und Struktur: Vor April 2025 unverschlüsselt zugänglich (aber nicht breit verteilt). Seit April 2025 (breite Verfügbarkeit) via VBS-Enclave verschlüsselt, Entschlüsselung nur durch Windows Hello des Nutzers am laufenden System
 5. Besonderheiten und Fallstricke:
-   - Inkognito-/Privates Browsing wird im Screenshot ausgeblendet – Fenstertitel-Änderungen werden aber weiterhin erfasst
-   - Sensible Inhalte (Passwörter, Ausweis- und Kreditkartennummern) sollen standardmäßig herausgefiltert werden
-   - Zentrale Tabelle: `WindowCapture`; Fensterereignisse mit Zeitstempel und Fenstertitel, Snapshot-Ereignisse verweisen auf den Screenshot
-   - Screenshots liegen als JPEG separat vor (`ImageStore`), referenziert aus der Datenbank; enthalten zusätzlich EXIF-Daten
+    - Inkognito-/Privates Browsing wird im Screenshot ausgeblendet – Fenstertitel-Änderungen werden aber weiterhin erfasst
+    - Sensible Inhalte (Passwörter, Ausweis- und Kreditkartennummern) sollen standardmäßig herausgefiltert werden
+    - Zentrale Tabelle: `WindowCapture`; Fensterereignisse mit Zeitstempel und Fenstertitel, Snapshot-Ereignisse verweisen auf den Screenshot
+    - Screenshots liegen als JPEG separat vor (`ImageStore`), referenziert aus der Datenbank; enthalten zusätzlich EXIF-Daten
 6. Ablageort:  
    **`%USERPROFILE%\AppData\Local\CoreAIPlatform.00\UKP\{GUID}\`** (darin: ukg.db, SemanticTextStore.sidb, SemanticImageStore.sidb, Ordner ImageStore)
 

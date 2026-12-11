@@ -25,10 +25,10 @@ From a digital forensics perspective, a Recall entry shows that the captured win
 3. Retention: The oldest snapshots are deleted when the storage limit is reached; optional time limit (30–180 days)
 4. Format and Structure: Before April 2025 accessible unencrypted (but not widely distributed). Since April 2025 (general availability) encrypted via VBS enclave, decryption only via the user's Windows Hello on a running system
 5. Particularities and pitfalls:
-   - Incognito/private browsing is hidden in the screenshot – window title changes are still recorded, however
-   - Sensitive content (passwords, ID and credit card numbers) is supposed to be filtered out by default
-   - Central table: `WindowCapture`; window events with timestamp and window title, snapshot events refer to the screenshot
-   - Screenshots are stored separately as JPEG (`ImageStore`), referenced from the database; they also contain EXIF data
+    - Incognito/private browsing is hidden in the screenshot – window title changes are still recorded, however
+    - Sensitive content (passwords, ID and credit card numbers) is supposed to be filtered out by default
+    - Central table: `WindowCapture`; window events with timestamp and window title, snapshot events refer to the screenshot
+    - Screenshots are stored separately as JPEG (`ImageStore`), referenced from the database; they also contain EXIF data
 6. Location:  
    **`%USERPROFILE%\AppData\Local\CoreAIPlatform.00\UKP\{GUID}\`** (containing: ukg.db, SemanticTextStore.sidb, SemanticImageStore.sidb, folder ImageStore)
 
