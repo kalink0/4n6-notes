@@ -1,8 +1,10 @@
 ---
 title: "Zone.Identifier (Mark of the Web)"
-status: complete
+status: reviewed
 completed: 2026-11-08
 authors: [kalink0 (Marco Neumann)]
+reviewers: [dugeonlady]
+reviewed: 2026-12-11
 topics: [web-activity]
 ---
 

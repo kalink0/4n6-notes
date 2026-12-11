@@ -1,8 +1,10 @@
 ---
 title: "USN Journal"
-status: complete
+status: reviewed
 completed: 2026-10-20
 authors: [kalink0 (Marco Neumann)]
+reviewers: [dugeonlady]
+reviewed: 2026-12-11
 topics: [file-system-changes]
 ---
 
@@ -10,17 +12,17 @@ topics: [file-system-changes]
 
 ## Bedeutung
 
-Das USN (Update Sequence Number) - Journal wid vom Windows Betriebssystem für NTFS-Dateisysteme geschrieben. Es enthält Informationen zu ausgeführten Befehlen bezogen auf Dateien. Zum Beispiel *"Datei erstellt", "Datei gelöscht", Datei vergrößert/verkleinert".*
+Das USN (Update Sequence Number) - Journal wird vom Windows Betriebssystem für NTFS-Dateisysteme geschrieben. Es enthält Informationen zu ausgeführten Befehlen bezogen auf Dateien. Zum Beispiel *"Datei erstellt", "Datei gelöscht", "Datei vergrößert/verkleinert".*
 
-Je nach Aktitivät auf der NTFS-Partition liegen Daten für bis zu mehreren Wochen vor.
+Je nach Aktivität auf der NTFS-Partition liegen Daten für bis zu mehrere Wochen vor.
 
 Aus digitalforensischer Sicht kann gesagt werden, dass Einträge im USN Journal bedeuten, dass die aufgeführten Aktionen zu dem angegebenen Zeitpunkt auf den aufgeführten Dateien ausgeführt wurden. Es liegen hier der Dateiname und der Verweis zum Dateipfad im USN Journal vor.
 
 ## Spezifische Kurzinformation
 
-1. USN Journal ist seit Windows Vista standardmäßig aktivert
+1. USN Journal ist seit Windows Vista standardmäßig aktiviert
 2. Um die Pfade einer Datei ebenfalls zu erhalten, müssen die Daten mit den Einträgen der MFT korreliert werden
-3. Maximale Größe liegt standardmäßig bei 30 - 40 MB (logische Dateigröße von $J durch Sparse-Bereich deutlich größer) - je nach Verwendung der Partition kann man 1 - 2 Wochen in die Vergangenheit schauen
+3. Maximale Größe liegt standardmäßig bei 30–40 MB (logische Dateigröße von $J durch Sparse-Bereich deutlich größer) - je nach Verwendung der Partition kann man 1–2 Wochen in die Vergangenheit schauen
 4. Ablageort (Im Root-Verzeichnis einer NTFS-Partition):  
    **`\$Extend\$UsnJrnl`**  
    **`$J`** - Alternate Data Stream - beinhaltet das eigentliche Journal  

@@ -1,8 +1,10 @@
 ---
 title: "UserAssist"
-status: complete
+status: reviewed
 completed: 2026-10-20
 authors: [kalink0 (Marco Neumann)]
+reviewers: [dugeonlady]
+reviewed: 2026-12-11
 topics: [program-execution]
 ---
 
@@ -10,16 +12,15 @@ topics: [program-execution]
 
 ## Bedeutung
 
-Das Betriebssystem Windows bringt die Funktion "User Assist" mit. Diese Funktion dient dazu anhand der ausgeführten Programme des Benutzerkontos die zuletzt ausgeführten Programme im Startmenü des Betriebssystem anzeigen zu können. Es dient somit der Benutzerfreundlichkiet des Betriebssystems.
+Das Betriebssystem Windows bringt die Funktion "User Assist" mit. Diese Funktion dient dazu anhand der ausgeführten Programme des Benutzerkontos die zuletzt ausgeführten Programme im Startmenü des Betriebssystems anzeigen zu können. Es dient somit der Benutzerfreundlichkeit des Betriebssystems.
 
 Aus digitalforensischer Sicht geben Einträge in der User Assist Auskunft darüber, wann zuletzt, wenn möglich wie häufig insgesamt und wie lange eine Applikation in Verwendung des referenzierten Benutzerkontos war. Zusätzlich kann gesagt werden, wie eine Applikation ausgeführt wurde. Die Applikation muss zum Zeitpunkt der Ausführung auf dem System zur Verfügung gestanden haben.
 
 ## Spezifische Kurzinformation
 
-1. Einträge sind ROT-13 kodiert
-2. Erfasst nur über die Windows-Oberfläche gestartete Programme (Startmenü/Suche, Desktop, Explorer, Taskleiste, Ausführen); Starts über die Kommandozeile i.d.R. nicht
-3. Kann pro Benutzer über die Datenschutzeinstellung "App-Starts nachverfolgen" deaktiviert werden
-4. Ablageort (Registry):  
+1. Voraussetzungen: Kann pro Benutzer über die Datenschutzeinstellung "App-Starts nachverfolgen" deaktiviert werden
+2. Besonderheiten und Fallstricke: Erfasst nur über die Windows-Oberfläche gestartete Programme (Startmenü/Suche, Desktop, Explorer, Taskleiste, Ausführen); Starts über die Kommandozeile i.d.R. nicht. Einträge sind ROT-13 kodiert
+3. Ablageort (Registry):  
    **`HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{GUID}\Count`**
 
 ## Referenzen

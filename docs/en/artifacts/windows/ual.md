@@ -1,10 +1,12 @@
 ---
 title: "UAL - User Access Logging"
-status: complete
+status: reviewed
 completed: 2026-10-26
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-11
 topics: [accounts, network]
 ---
 
@@ -12,16 +14,17 @@ topics: [accounts, network]
 
 ## Meaning
 
-The UAL (User Access Logging) service logs access to services of the local server. Administrators can use it to determine how many users use a service. This makes it possible for administrators to see whether there are enough licences for the use of a service.
+The UAL (User Access Logging) service logs access to services of the local server. Administrators can use it to determine how many users a service has. This enables them to see whether there are enough licences for the use of a service.
 
-From a digital forensics perspective, entries mean that the user account accessed the corresponding service from the logged IP address. The number of accesses per day is listed, with the first access of the year and the last access of the year additionally shown including the time.
+From a digital forensics perspective, entries show that a user account accessed the corresponding service from the logged IP address. The number of accesses per day is listed, with the first access of the year and the last access of the year additionally shown including the time.
 
 ## Key facts
 
-1. Enabled by default on Windows Server versions, from Windows Server 2012
-2. Logins of the last 2-3 years available
-3. Timestamps in UTC
-4. Location:  
+1. Availability: starting with Windows Server 2012
+2. Prerequisites: Enabled by default on Windows Server versions
+3. Retention: Logins of the last 2–3 years available
+4. Timestamps: in UTC
+5. Location:  
    **`C:\Windows\System32\LogFiles\Sum`**  
    Current.mdb: current year  
    {GUID}.mdb: copy of Current.mdb (updated every 24 hours) as well as one file each for the two previous years  
