@@ -1,10 +1,12 @@
 ---
 title: "Zone.Identifier (Mark of the Web)"
-status: complete
+status: reviewed
 completed: 2026-11-08
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-11
 topics: [web-activity]
 ---
 
@@ -18,7 +20,7 @@ From a digital forensics perspective, a `Zone.Identifier` shows that the file wa
 
 ## Key facts
 
-1. Availability: since Windows XP SP2; only on file systems with alternate data streams (NTFS, since Windows 8.1 also ReFS)
+1. Availability: starting with Windows XP SP2; only on file systems with alternate data streams (NTFS, since Windows 8.1 also ReFS)
 2. Prerequisites: set by the saving application, e.g. by browsers, by Outlook when opening or saving an attachment (not when dragging it out) and by archive tools; 7-Zip propagates the mark since version 22 only if enabled in its settings; downloads via the command line (e.g. curl, PowerShell, bitsadmin) receive no mark
 3. Retention: exists as long as the file exists; it is removed by "Unblock" in the file properties, e.g. with `Unblock-File` in PowerShell, and since 2023-02 on Windows 11 automatically when a program is launched from the shell and the SmartScreen check succeeds
 4. Format and structure: text in INI format with the section `[ZoneTransfer]`; `ZoneId` gives the zone (0 = Local computer, 1 = Local intranet, 2 = Trusted sites, 3 = Internet, 4 = Restricted sites), `HostUrl` the download address and `ReferrerUrl` the referring page or, for extracted files, the path of the archive; older applications only write `ZoneId`, newer ones partly further keys; the stream is usually small enough to be resident in the file's MFT entry

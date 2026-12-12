@@ -1,10 +1,12 @@
 ---
 title: "UserAssist"
-status: complete
+status: reviewed
 completed: 2026-10-26
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-11
 topics: [program-execution]
 ---
 
@@ -18,10 +20,9 @@ From a digital forensics perspective, entries in UserAssist provide information 
 
 ## Key facts
 
-1. Entries are ROT-13 encoded
-2. Only records programs started via the Windows interface (Start menu/search, desktop, Explorer, taskbar, Run); starts via the command line usually not
-3. Can be disabled per user via the privacy setting "Track app launches"
-4. Location (registry):  
+1. Prerequisites: Can be disabled per user via the privacy setting "Track app launches"
+2. Particularities and pitfalls: Only records programs started via the Windows interface (Start menu/search, desktop, Explorer, taskbar, Run); starts via the command line usually not. Entries are ROT-13 encoded
+3. Location (registry):  
    **`HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{GUID}\Count`**
 
 ## References

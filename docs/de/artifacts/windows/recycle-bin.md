@@ -22,9 +22,9 @@ Aus digitalforensischer Sicht kann anhand der Dateien im Recycle Bin gesagt werd
 2. Format und Struktur: Je gelöschter Datei eine $I-Datei (Metadaten) und eine $R-Datei (Inhalt)
 3. Zeitstempel: Löschzeitpunkt in UTC
 4. Besonderheiten und Fallstricke:
-   - Für das Dateisystem FAT32 wird kein Bezug zum Nutzerkonto gespeichert
-   - Beim Wiederherstellen wird nur die $R-Datei entfernt, die $I-Datei bleibt erhalten
-   - Löschen über Shift+Entf, PowerShell oder CMD hinterlässt keine Spuren im Recycle Bin
+    - Für das Dateisystem FAT32 wird kein Bezug zum Nutzerkonto gespeichert
+    - Beim Wiederherstellen wird nur die $R-Datei entfernt, die $I-Datei bleibt erhalten
+    - Löschen über Shift+Entf, PowerShell oder CMD hinterlässt keine Spuren im Recycle Bin
 5. Ablageort:  
    NTFS: **`{DRIVE}:\$Recycle.Bin\{USER_SID}`**  
    FAT32: **`{DRIVE}:\$Recycle.Bin`**

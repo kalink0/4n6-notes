@@ -21,11 +21,11 @@ User can also "pin" entries themselves, e.g. to the Start menu. This feature als
 From a digital forensics perspective, the existence of JumpLists shows the following:
 
 1. For the automatically generated entries:
-   1. The user account last opened/started a specific file (according to the file name) at a certain time (last accessed).
-   2. The user account opened a file/program for the first time at a certain time (creation date). The system therefore created the entry.
+    1. The user account last opened/started a specific file (according to the file name) at a certain time (last accessed).
+    2. The user account opened a file/program for the first time at a certain time (creation date). The system therefore created the entry.
 2. For the manually created entries:
-   1. The user account last opened/started a specific file (according to the file name) at a certain time (last accessed).
-   2. The user account actively "pinned" a file/program at a certain time (creation date). This can also be done during installation of a program.
+    1. The user account last opened/started a specific file (according to the file name) at a certain time (last accessed).
+    2. The user account actively "pinned" a file/program at a certain time (creation date). This can also be done during installation of a program.
 
 ## Key facts
 

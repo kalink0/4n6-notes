@@ -1,10 +1,12 @@
 ---
 title: "VSS - Volume Shadow Copy Service"
-status: complete
+status: reviewed
 completed: 2026-10-26
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-11
 topics: [file-existence]
 ---
 
@@ -12,11 +14,11 @@ topics: [file-existence]
 
 ## Meaning
 
-Since Windows Vista, the Microsoft Windows operating system has had the Volume Shadow Copy Service (VSS) mechanism for the NTFS file system.
+Starting with Windows Vista, the Microsoft Windows operating system has had the Volume Shadow Copy Service (VSS) mechanism for the NTFS file system.
 This feature enables users to restore files that existed in the past and former versions of files.
 
 From a digital forensics perspective, this means that files that existed in the past and/or former versions of files may be present in these volume shadow copies.
-If a file is in a volume shadow copy, it can be said from a digital forensics perspective from when this "snapshot" of the file dates. This makes it possible to state when this file was present on the system in this version.
+If a file is in a volume shadow copy, it can be said when this "snapshot" of the file was created. This makes it possible to state when this file was present on the system in this version.
 
 ## Key facts
 

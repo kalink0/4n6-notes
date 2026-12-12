@@ -23,9 +23,9 @@ From a digital forensics perspective, an entry shows that a drive with the given
 1. Availability: Since Windows Vista; on Windows 11 ReadyBoost is hidden, but according to Microsoft still present
 2. Prerequisites: None - Populated even if ReadyBoost is not used; on systems with an SSD the key may be missing because ReadyBoost is then disabled
 3. Particularities and pitfalls:
-   - In addition to USB drives, also records eSATA, FireWire and local non-system drives
-   - One subkey per device; the name contains manufacturer, product, device serial number, volume label (if present) and volume serial number
-   - The LastWrite times of the subkeys do not correspond to the connection time of the drive
+    - In addition to USB drives, also records eSATA, FireWire and local non-system drives
+    - One subkey per device; the name contains manufacturer, product, device serial number, volume label (if present) and volume serial number
+    - The LastWrite times of the subkeys do not correspond to the connection time of the drive
 4. Location:  
    **`HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\EMDMgmt`**
 

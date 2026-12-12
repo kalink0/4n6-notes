@@ -21,9 +21,9 @@ During digital forensic analysis, the meaning of the respective data has to be a
 ## Key facts
 
 1. A distinction is made between hives with their own backing file in the file system and root keys that are assembled by the system at runtime and have no file of their own:
-   - **HKEY_CURRENT_USER (HKCU)** is an alias for `HKEY_USERS\{USER_SID}`. In an offline image, the individual `NTUSER.DAT` files of the profiles are determinant.
-   - **HKEY_CLASSES_ROOT (HKCR)** is a view merged at runtime from `HKLM\Software\Classes` and `HKCU\Software\Classes` (user entries take precedence over system entries).
-   - **HKEY_CURRENT_CONFIG (HKCC)** points to `HKLM\SYSTEM\CurrentControlSet\Hardware Profiles\Current`.
+    - **HKEY_CURRENT_USER (HKCU)** is an alias for `HKEY_USERS\{USER_SID}`. In an offline image, the individual `NTUSER.DAT` files of the profiles are determinant.
+    - **HKEY_CLASSES_ROOT (HKCR)** is a view merged at runtime from `HKLM\Software\Classes` and `HKCU\Software\Classes` (user entries take precedence over system entries).
+    - **HKEY_CURRENT_CONFIG (HKCC)** points to `HKLM\SYSTEM\CurrentControlSet\Hardware Profiles\Current`.
 2. **`HKLM\HARDWARE`** is built dynamically from hardware detection at system start and has no backing file – it can only be captured via live acquisition.
 3. SAM, SECURITY, SOFTWARE and SYSTEM load early in the boot process. **NTUSER.DAT and UsrClass.dat only load at logon** of the respective user
 4. Timestamps only per key (LastWrite, UTC), not per value

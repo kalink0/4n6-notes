@@ -19,9 +19,9 @@ Die digitalforensische Bedeutung der jeweiligen Daten muss individuell nach Schl
 ## Spezifische Kurzinformation
 
 1. Man unterscheidet Hives mit eigener Backing-File im Dateisystem und Root Keys, die zur Laufzeit vom System zusammengesetzt werden und keine eigene Datei besitzen:
-   - **HKEY_CURRENT_USER (HKCU)** ist ein Alias auf `HKEY_USERS\{USER_SID}`. In einem Offline-Image sind die einzelnen `NTUSER.DAT`-Dateien der Profile maßgeblich.
-   - **HKEY_CLASSES_ROOT (HKCR)** ist eine zur Laufzeit zusammengesetzte Sicht aus `HKLM\Software\Classes` und `HKCU\Software\Classes` (User-Einträge haben Vorrang vor System-Einträgen).
-   - **HKEY_CURRENT_CONFIG (HKCC)** verweist auf `HKLM\SYSTEM\CurrentControlSet\Hardware Profiles\Current`.
+    - **HKEY_CURRENT_USER (HKCU)** ist ein Alias auf `HKEY_USERS\{USER_SID}`. In einem Offline-Image sind die einzelnen `NTUSER.DAT`-Dateien der Profile maßgeblich.
+    - **HKEY_CLASSES_ROOT (HKCR)** ist eine zur Laufzeit zusammengesetzte Sicht aus `HKLM\Software\Classes` und `HKCU\Software\Classes` (User-Einträge haben Vorrang vor System-Einträgen).
+    - **HKEY_CURRENT_CONFIG (HKCC)** verweist auf `HKLM\SYSTEM\CurrentControlSet\Hardware Profiles\Current`.
 2. **`HKLM\HARDWARE`** wird beim Systemstart dynamisch aus der Hardwareerkennung aufgebaut und besitzt keine Backing-File – nur per Live-Akquise erfassbar.
 3. SAM, SECURITY, SOFTWARE und SYSTEM laden früh im Bootprozess. **NTUSER.DAT und UsrClass.dat laden erst beim Logon** des jeweiligen Users
 4. Zeitstempel nur pro Schlüssel (LastWrite, UTC), nicht pro Wert
