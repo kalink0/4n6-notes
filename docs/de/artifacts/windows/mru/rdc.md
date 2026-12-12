@@ -1,8 +1,10 @@
 ---
 title: "MRU - Remote Desktop Connection"
-status: complete
+status: reviewed
 completed: 2026-10-20
 authors: [kalink0 (Marco Neumann)]
+reviewers: [dugeonlady]
+reviewed: 2026-12-12
 topics: [network]
 ---
 

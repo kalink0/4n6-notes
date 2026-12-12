@@ -1,10 +1,12 @@
 ---
 title: "MRU - LastVisitedPidlMRU"
-status: complete
+status: reviewed
 completed: 2026-10-26
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-12
 topics: [file-access]
 ---
 
@@ -14,14 +16,14 @@ topics: [file-access]
 
 The Windows operating system keeps several so-called MRU (Most Recently Used) lists. Per user account, these generally store recently opened or saved files, recently executed commands and recently opened folders.
 
-The purpose of the MRU lists is to give users a smoother experience, for example by offering the user their recently opened files.
+The purpose of the MRU lists is to give users a smoother experience, for example by showing the user their recently opened files.
 
-From a digital forensics perspective, entries in the LastVisited MRU mean that the user account used the Microsoft dialog box (Open/Save) via the listed application and that the given folder was the last folder used in it.
+From a digital forensics perspective, entries in the LastVisited MRU show that the user account used the Microsoft dialog box (Open/Save) via the listed application and that the given folder was the last folder used in it.
 
 ## Key facts
 
 1. There is only one entry per application
-2. Order via `MRUListEx` (Windows XP: `MRUList`); the last write time of the key only belongs to the newest entry
+2. Ordered via `MRUListEx` (Windows XP: `MRUList`); the last write time of the key only belongs to the newest entry
 3. This MRU correlates with the MRU - OpenSavePidlMRU - a new entry there also updates the application's entry in this MRU
 4. Locations:  
    from Windows Vista: **`HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\LastVisitedPidlMRU`**  
