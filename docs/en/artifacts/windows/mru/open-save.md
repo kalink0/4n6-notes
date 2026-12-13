@@ -1,10 +1,12 @@
 ---
 title: "MRU - OpenSavePidlMRU"
-status: complete
+status: reviewed
 completed: 2026-10-26
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-12
 topics: [file-access]
 ---
 
@@ -14,14 +16,14 @@ topics: [file-access]
 
 The Windows operating system keeps several so-called MRU (Most Recently Used) lists. Per user account, these generally store recently opened or saved files, recently executed commands and recently opened folders.
 
-The purpose of the MRU lists is to give users a smoother experience, for example by offering the user their recently opened files.
+The purpose of the MRU lists is to give users a smoother experience, for example by showing the user their recently opened files.
 
 From a digital forensics perspective, entries in the Open/Save MRU mean that the user account opened/saved the folder/file via the Microsoft dialog box (Open/Save). The order in the MRU list corresponds to the order of the respective last opening/saving.
 
 ## Key facts
 
 1. There is one MRU per file extension; in addition, the subkey `*` contains the recently opened/saved files of all extensions
-2. Order via `MRUListEx` (Windows XP: `MRUList`); the last write time of a subkey only belongs to the respective newest entry
+2. Ordered via `MRUListEx` (Windows XP: `MRUList`); the last write time of a subkey only belongs to the respective newest entry
 3. This MRU correlates with the MRU - LastVisitedPidlMRU - a new entry there is also a new entry in this MRU
 4. Locations:  
    from Windows Vista: **`HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\OpenSavePidlMRU`**  

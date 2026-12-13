@@ -1,10 +1,12 @@
 ---
 title: "OAlerts"
-status: complete
+status: reviewed
 completed: 2026-11-08
 authors: [kalink0 (Marco Neumann)]
-translation: machine
+translation: human
 translation_of: de
+reviewers: [dugeonlady]
+reviewed: 2026-12-12
 topics: [file-access]
 ---
 
@@ -18,7 +20,7 @@ From a digital forensics perspective, an entry shows that the application displa
 
 ## Key facts
 
-1. Availability: since Office 2010, for all Office desktop applications
+1. Availability: starting with Office 2010, for all Office desktop applications
 2. Prerequisites: enabled by default; entries are only created when a dialog is shown
 3. Retention: as with other event logs, the oldest entries are overwritten when the maximum size is reached; the log can be cleared
 4. Format and structure: EVTX log `OAlerts`; all entries have event ID 300, the source names the Office version (e.g. `Microsoft Office 16 Alerts`); the dialog text is in the language of the Office user interface and for files usually contains only the file name, not the path

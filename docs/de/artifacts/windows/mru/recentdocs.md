@@ -1,8 +1,10 @@
 ---
 title: "MRU - RecentDocs"
-status: complete
+status: reviewed
 completed: 2026-10-20
 authors: [kalink0 (Marco Neumann)]
+reviewers: [dugeonlady]
+reviewed: 2026-12-12
 topics: [file-access]
 ---
 
@@ -14,7 +16,7 @@ Das Betriebssystem Windows legt mehrere sogenannte MRU (Most Recently Used) List
 
 Der Zweck der MRU Listen ist es, den Benutzern ein angenehmeres Bediengefühl zu liefern, indem zum Beispiel dem Nutzer seine zuletzt geöffneten Dateien angeboten werden.
 
-Aus digitalforensischer Sicht bedeuten Einträge in der RecentDocs MRU Liste, dass das Nutzerkonto die aufgeführten Dateien/Ordner in der Reihenfolge des jeweils letzten Zugriffs mittels des Windows Explorers oder einer Anwendung, die die Datei bei der Windows-Shell als zuletzt verwendet meldet, zuletzt geöffnet, gespeichert oder erstellt hat. Zu dem vollständigen Dateipfad der Datei/des Ordners kann nicht zwingend eine Aussage getroffen werden.
+Aus digitalforensischer Sicht bedeuten Einträge in der RecentDocs MRU Liste, dass das Nutzerkonto die aufgeführten Dateien/Ordner zuletzt geöffnet, gespeichert oder erstellt hat. Die Reihenfolge entspricht der des jeweils letzten Zugriffs mittels des Windows Explorers oder einer Anwendung, die die Datei bei der Windows-Shell als zuletzt verwendet meldet. Zu dem vollständigen Dateipfad der Datei/des Ordners kann nicht zwingend eine Aussage getroffen werden.
 
 ## Spezifische Kurzinformation
 
